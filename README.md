@@ -8,7 +8,8 @@
 |----------------|-------|
 | Reporting specifications, privacy requirements, and proposed extensions | bonedigger — `docs/skills/` |
 | Canonical issue forms and template-sync workflow | bonedigger — `templates/` and `.github/workflows/sync-templates.yml` |
-| Executable `ujust report` client and image packaging | [projectbluefin/common](https://github.com/projectbluefin/common) |
+| Executable reporting client: the Report a Problem app | [projectbluefin/bluefin-report](https://github.com/projectbluefin/bluefin-report) |
+| `ujust report` recipe and image packaging | [projectbluefin/common](https://github.com/projectbluefin/common) |
 | Issue triage, labels, assignments, and queue lifecycle | Hive |
 
 Bonedigger does not ship a lifecycle workflow or composite action. QR output and
@@ -17,17 +18,19 @@ screenshot analysis are proposals, not features of the shipped reporting client.
 ## How it works
 
 ```text
-User's machine: ujust report (shipped by common)
-  → collect baseline diagnostics and optional smart-log profiles
-  → scrub system logs locally and preview the report
+User's machine: ujust report (recipe shipped by common)
+  → open the Report a Problem app (projectbluefin/bluefin-report)
+  → collect a systemd-report snapshot and any diagnostics the user switches on
+  → scrub it locally and show the result for review
   → obtain submission consent
-  → publish selected smart logs to the user's gist, if any
-  → create the issue directly through GitHub CLI
+  → create the issue, or add the report to an existing one, through GitHub CLI
 GitHub Issues: Hive manages triage and lifecycle
 ```
 
-A gist is optional. The client does not open or prefill a GitHub issue form.
-GitHub Issues is the only state backend; there is no central diagnostic server.
+The full report is attached to the issue. Only if GitHub refuses the attachment
+does the app put it in a secret gist linked from an issue comment. The app does
+not open or prefill a GitHub issue form. GitHub Issues is the only state backend;
+there is no central diagnostic server.
 
 ## Usage
 
@@ -36,13 +39,14 @@ GitHub Issues is the only state backend; there is no central diagnostic server.
 Run on an image that ships the reporting client:
 
 ```bash
-ujust report                     # collect, review, and submit a report
-ujust report --confirm 42        # post the deployed system's fingerprint
-ujust report --resume /path/to/draft  # resume a preserved report draft
+ujust report             # open the Report a Problem app
+ujust report --dry-run   # the full flow, but GitHub calls are only logged
 ```
 
-`--confirm` also accepts a GitHub issue URL. A fingerprint is evidence for
-triage; it does not by itself assert that the issue is fixed.
+To add your report to an issue someone else opened, use **Confirm Existing
+Issue** in the app. To add a new report to an issue you opened, use **Update
+Your Issue**. Unfinished reports are saved as drafts; reopen them from the
+app's **Drafts** page.
 
 ### Downstream repos
 
@@ -63,14 +67,17 @@ configured workflow with a successful synchronization.
 
 - System-log redaction happens locally before submission; users review the result.
 - Regex scrubbing is not a guarantee that all identifying information is removed.
-- Issues and selected smart-log gists are public and created under the user's account.
-- The current client does not derive an identifier from `machine-id`, capture OTel
-  telemetry, or upload screenshots.
+- Issues, and the reports attached to them, are public and created under the user's account.
+- The current client, Report a Problem, removes the machine ID before review and
+  uploads only the screenshots the user adds. Its
+  [privacy section](https://github.com/projectbluefin/bluefin-report#privacy)
+  lists everything it removes and sends.
 
-Start with the [overview](docs/skills/bonedigger-overview.md) and the
-[client guide](docs/skills/bonedigger-ujust.md) for the actual implementation.
+Start with the [overview](docs/skills/bonedigger-overview.md). The current client
+is documented in [projectbluefin/bluefin-report](https://github.com/projectbluefin/bluefin-report).
 
 ## Part of Project Bluefin
 
 - [projectbluefin/common](https://github.com/projectbluefin/common) — ships `ujust report` and common system files
+- [projectbluefin/bluefin-report](https://github.com/projectbluefin/bluefin-report) — the Report a Problem app that `ujust report` opens
 - [projectbluefin/dakota](https://github.com/projectbluefin/dakota) — reference implementation

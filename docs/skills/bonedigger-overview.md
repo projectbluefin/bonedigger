@@ -16,7 +16,7 @@ GitHub Issues is the state backend; there is no central diagnostic server.
 
 ## When NOT to Use
 
-- Implementing or packaging the reporting client — that belongs in `projectbluefin/common`
+- Implementing the reporting client — that belongs in `projectbluefin/bluefin-report`; packaging it into images belongs in `projectbluefin/common`
 - Changing issue state machines, assignments, or queues — lifecycle is Hive-owned
 
 ## Architecture and ownership
@@ -25,24 +25,25 @@ GitHub Issues is the state backend; there is no central diagnostic server.
 |---------|-------|
 | Reporting specifications and privacy contracts | bonedigger — `docs/skills/` |
 | Canonical issue forms and template PR automation | bonedigger — `templates/`, `sync-templates.yml` |
-| Executable client and image packaging | `projectbluefin/common` — `bonedigger-report`, `60-bonedigger.just` |
+| Executable client | `projectbluefin/bluefin-report` — the Report a Problem app |
+| `ujust report` recipe and image packaging | `projectbluefin/common` — `60-report.just` |
 | Issue triage, labeling, assignments, and lifecycle | Hive |
 
-The client collects baseline diagnostics and optional smart-log profiles, scrubs
-system logs locally, previews the result, and asks for submission consent. It
-creates the issue directly with GitHub CLI. Only selected smart-log profiles are
-published to a gist; no profiles means no gist. Cancelled or failed submissions
-preserve a draft for resumption.
+`ujust report` opens the Report a Problem app. The app collects a `systemd-report`
+snapshot and any diagnostics the user switches on, scrubs them locally, shows the
+result for review, and asks for submission consent. It creates the issue with
+GitHub CLI and attaches the full report to it. Only if GitHub refuses the
+attachment does it use a secret gist linked from an issue comment. Unfinished
+reports are kept as drafts in the app.
 
 ```bash
 ujust report
-ujust report --confirm 42
-ujust report --resume /path/to/draft
+ujust report --dry-run
 ```
 
-`--confirm` accepts a positive issue number or GitHub issue URL and posts a
-system fingerprint. It does not identify a fixed build, assert the bug is fixed,
-or trigger an escalation workflow in this repo. See the [client guide](bonedigger-ujust.md).
+**Confirm Existing Issue** in the app adds the user's report to an issue someone
+else opened, and **Update Your Issue** adds a new report to the user's own issue.
+See the [Report a Problem README](https://github.com/projectbluefin/bluefin-report#readme).
 
 ## Core Process
 
@@ -59,11 +60,13 @@ or trigger an escalation workflow in this repo. See the [client guide](bonedigge
 
 ## Privacy model
 
-- Issues and selected smart-log gists are public under the user's GitHub account.
+- Issues and the reports attached to them are public under the user's GitHub account.
 - System-log scrubbing runs locally; regexes cannot guarantee removal of all PII.
 - User-authored text is not automatically scrubbed; local review is essential.
-- The current client does not derive a machine identifier, collect OTel telemetry,
-  or upload images. Do not infer those behaviors from retired documentation.
+- The current client removes the machine ID before review and uploads only the
+  screenshots the user adds. Its
+  [privacy section](https://github.com/projectbluefin/bluefin-report#privacy)
+  lists everything it removes and sends.
 
 ## Common Rationalizations
 
@@ -80,7 +83,7 @@ or trigger an escalation workflow in this repo. See the [client guide](bonedigge
 
 ## Verification
 
-- [ ] Implementation claims match current common source; proposals are explicit.
+- [ ] Implementation claims match current common and bluefin-report source; proposals are explicit.
 - [ ] README, AGENTS, and the relevant guide agree on ownership and commands.
 - [ ] Markdown links and targets resolve.
 - [ ] `pre-commit run --all-files` passes; workflow changes also pass actionlint.
@@ -88,7 +91,7 @@ or trigger an escalation workflow in this repo. See the [client guide](bonedigge
 
 ## Sources
 
-- [Reporting client in common](https://github.com/projectbluefin/common/blob/main/system_files/bluefin/usr/libexec/bonedigger-report)
-- [Recipe entry point in common](https://github.com/projectbluefin/common/blob/main/system_files/bluefin/usr/share/ublue-os/just/60-bonedigger.just)
+- [Recipe entry point in common](https://github.com/projectbluefin/common/blob/main/system_files/bluefin/usr/share/ublue-os/just/60-report.just)
+- [Reporting client: Report a Problem](https://github.com/projectbluefin/bluefin-report)
 - [Template synchronization](../../.github/workflows/sync-templates.yml)
 - [Contribution contract](../../AGENTS.md)
