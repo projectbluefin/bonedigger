@@ -17,7 +17,8 @@ metadata:
 
 ## When NOT to Use
 
-- Changing the executable reporting client or image packaging — those belong in common
+- Changing the executable reporting client — that belongs in `projectbluefin/bluefin-report`;
+  the `ujust report` wrapper and image packaging belong in `projectbluefin/common`
 - Changing issue lifecycle — Hive owns triage and queues
 - Hand-editing synchronized downstream copies instead of their canonical source
 
