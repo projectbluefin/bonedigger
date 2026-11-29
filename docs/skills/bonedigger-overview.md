@@ -43,12 +43,14 @@ ujust report --dry-run
 
 **Confirm Existing Issue** in the app adds the user's report to an issue someone
 else opened, and **Update Your Issue** adds a new report to the user's own issue.
-See the [Report a Problem README](https://github.com/projectbluefin/bluefin-report#readme).
+See the [Report a Problem README](https://github.com/projectbluefin/bluefin-report#readme)
+for the client implementation.
 
 ## Core Process
 
 1. Read the current implementation and the guide matching the requested surface.
-2. Put shared executable changes in common; do not duplicate client code here.
+2. Put executable client changes in `projectbluefin/bluefin-report`; put the
+   `ujust report` recipe and shared image packaging in `projectbluefin/common`.
 3. Edit canonical forms here, then follow the [template guide](bonedigger-templates.md)
    to verify downstream branch → PR → merge delivery.
 4. Keep the workflow's declared consumer roster and App-token scope aligned.
@@ -72,7 +74,9 @@ See the [Report a Problem README](https://github.com/projectbluefin/bluefin-repo
 
 - "The spec merged, so the feature ships." → Verify the client and image delivery.
 - "The sync matrix exists, so consumers are synchronized." → Verify runs, PRs, and merges.
-- "A shared client file can be copied from here." → Put it directly in common.
+- "A shared client file can be copied from here." → Put it in
+  `projectbluefin/bluefin-report`; put the `ujust report` wrapper and shared
+  image packaging directly in `projectbluefin/common`.
 
 ## Red Flags
 
