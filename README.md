@@ -60,7 +60,7 @@ configured workflow with a successful synchronization.
 
 - `templates/` — canonical issue forms and chooser configuration
 - `.github/workflows/sync-templates.yml` — downstream template PR automation
-- `docs/skills/` — architecture, current client behavior, and proposed extensions
+- `docs/skills/` — architecture, reporting specifications, and proposed extensions
 - [AGENTS.md](AGENTS.md) — ownership boundaries and contribution verification
 
 ## Privacy

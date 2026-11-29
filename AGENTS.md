@@ -55,7 +55,6 @@ executable code, reproduce the affected path and run its complete test file.
 | Skill | Load when… |
 |-------|-----------|
 | [`bonedigger-overview`](docs/skills/bonedigger-overview.md) | Starting any work in this repo — architecture, user commands, repo layout |
-| [`bonedigger-ujust`](docs/skills/bonedigger-ujust.md) | Current `report`, `--confirm`, and `--resume` behavior, smart logs, privacy, and client ownership |
 | [`bonedigger-qrcode`](docs/skills/bonedigger-qrcode.md) | Proposed URL-only console QR output; not shipped client behavior |
 | [`bonedigger-templates`](docs/skills/bonedigger-templates.md) | Adding, editing, or syncing GitHub issue templates; working on `sync-templates.yml` |
 | [`bonedigger-screenshots`](docs/skills/bonedigger-screenshots.md) | Proposed on-device screenshot/OCR extension and its privacy requirements; not shipped client behavior |
@@ -81,8 +80,10 @@ If you find yourself writing a workflow to copy a file from bonedigger to common
 
 **Map the factory delivery pipeline before moving files.**
 Inspect the consumer's build element (`*.bst`) or container build step to identify
-what installs a shared file. Shared client behavior belongs in common; Dakota-only
-overrides belong in Dakota. Do not assume every consumer has identical packaging.
+what installs a shared file. Executable client behavior belongs in
+`projectbluefin/bluefin-report`; the `ujust report` wrapper and shared image files
+belong in `projectbluefin/common`; Dakota-only overrides belong in Dakota. Do not
+assume every consumer has identical packaging.
 
 Keep the declared consumer roster in the template guide aligned with the
 workflow and its token scope. Check whether destinations are archived or otherwise

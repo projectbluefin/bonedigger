@@ -17,7 +17,8 @@ metadata:
 
 ## When NOT to Use
 
-- Changing the executable reporting client or image packaging — those belong in common
+- Changing the executable reporting client — that belongs in `projectbluefin/bluefin-report`;
+  the `ujust report` wrapper and image packaging belong in `projectbluefin/common`
 - Changing issue lifecycle — Hive owns triage and queues
 - Hand-editing synchronized downstream copies instead of their canonical source
 
@@ -71,8 +72,10 @@ organization issue types before relying on them for routing. This repository
 ships no donation fast-track or approval workflow; the help form's text does not
 prove Hive integration exists or that the request was admitted to a queue.
 
-The bug form currently requires a gist URL, but the [shipped client](bonedigger-ujust.md)
-creates an issue directly and uploads a gist only for selected smart-log profiles.
+The bug form currently requires a gist URL, but the shipped
+[Report a Problem client](https://github.com/projectbluefin/bluefin-report)
+creates an issue directly and uploads a gist only when GitHub refuses the report
+attachment.
 It does not open the form or prefill `report-link`. Do not tell a user that running
 `ujust report` always produces a gist for this form, or recommend inventing a URL.
 Correcting that mismatch requires a canonical template change, not documentation
