@@ -169,6 +169,11 @@ class TestIssueForms(unittest.TestCase):
         strays = sorted(path.name for path in TEMPLATES.iterdir() if path.suffix != ".yml")
         self.assertEqual(strays, [])
 
+    def test_bug_report_does_not_require_report_link(self):
+        form = load(TEMPLATES / "bug-report.yml")
+        link = next(element for element in form["body"] if element.get("id") == "report-link")
+        self.assertFalse(link.get("validations", {}).get("required", False))
+
 
 class TestSchemaRulesCatchBreakage(unittest.TestCase):
     """Each rule must reject the mistake it exists for, or a green run proves nothing."""

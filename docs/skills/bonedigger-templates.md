@@ -59,7 +59,7 @@ metadata:
 
 | File | Issue type | Declared labels | Required inputs |
 |------|------------|-----------------|-----------------|
-| `bug-report.yml` | `Bug` | none | `report-link`, `what-happened` |
+| `bug-report.yml` | `Bug` | none | `what-happened` |
 | `feature-request.yml` | `Feature` | none | `problem`, `solution` |
 | `help-this-project.yml` | none | none | `target-url`, `flow`, `goal` |
 | `config.yml` | chooser configuration | none | `blank_issues_enabled: true` |
@@ -72,14 +72,10 @@ organization issue types before relying on them for routing. This repository
 ships no donation fast-track or approval workflow; the help form's text does not
 prove Hive integration exists or that the request was admitted to a queue.
 
-The bug form currently requires a gist URL, but the shipped
-[Report a Problem client](https://github.com/projectbluefin/bluefin-report)
-creates an issue directly and uploads a gist only when GitHub refuses the report
-attachment.
-It does not open the form or prefill `report-link`. Do not tell a user that running
-`ujust report` always produces a gist for this form, or recommend inventing a URL.
-Correcting that mismatch requires a canonical template change, not documentation
-that pretends the current field is optional.
+The bug form's `report-link` is optional and accepts a link to a report or an
+issue filed by [Report a Problem](https://github.com/projectbluefin/bluefin-report).
+`ujust report` opens that app, which files an issue itself; use the form when the
+app cannot be run. Do not ask users to invent a link or assume every report has a gist.
 
 ## Delivery hazards to verify
 
