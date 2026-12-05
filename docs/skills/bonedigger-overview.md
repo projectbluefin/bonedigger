@@ -32,9 +32,9 @@ GitHub Issues is the state backend; there is no central diagnostic server.
 `ujust report` opens the Report a Problem app. The app collects a `systemd-report`
 snapshot and any diagnostics the user switches on, scrubs them locally, shows the
 result for review, and asks for submission consent. It creates the issue with
-GitHub CLI and attaches the full report to it. Only if GitHub refuses the
-attachment does it use a secret gist linked from an issue comment. Unfinished
-reports are kept as drafts in the app.
+GitHub CLI and, when **Attach System Report** is on, posts the full scrubbed
+report as a public gist linked from an issue comment. Unfinished reports are
+kept as drafts in the app.
 
 ```bash
 ujust report
@@ -62,11 +62,11 @@ for the client implementation.
 
 ## Privacy model
 
-- Issues and the reports attached to them are public under the user's GitHub account.
+- Issues and any full-report public gists linked from them are public under the user's GitHub account.
 - System-log scrubbing runs locally; regexes cannot guarantee removal of all PII.
 - User-authored text is not automatically scrubbed; local review is essential.
-- The current client removes the machine ID before review and uploads only the
-  screenshots the user adds. Its
+- The current client removes the machine ID before review and does not upload
+  screenshots. Its
   [privacy section](https://github.com/projectbluefin/bluefin-report#privacy)
   lists everything it removes and sends.
 

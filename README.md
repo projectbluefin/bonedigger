@@ -27,10 +27,10 @@ User's machine: ujust report (recipe shipped by common)
 GitHub Issues: Hive manages triage and lifecycle
 ```
 
-The full report is attached to the issue. Only if GitHub refuses the attachment
-does the app put it in a secret gist linked from an issue comment. The app does
-not open or prefill a GitHub issue form. GitHub Issues is the only state backend;
-there is no central diagnostic server.
+When **Attach System Report** is on, the full scrubbed report is posted as a
+public gist linked from an issue comment; turning it off submits only the issue
+text with no gist. The app does not open or prefill a GitHub issue form. GitHub
+Issues is the only state backend; there is no central diagnostic server.
 
 ## Usage
 
@@ -67,9 +67,9 @@ configured workflow with a successful synchronization.
 
 - System-log redaction happens locally before submission; users review the result.
 - Regex scrubbing is not a guarantee that all identifying information is removed.
-- Issues, and the reports attached to them, are public and created under the user's account.
+- Issues, and any full-report public gists linked from them, are public and created under the user's account.
 - The current client, Report a Problem, removes the machine ID before review and
-  uploads only the screenshots the user adds. Its
+  does not upload screenshots. Its
   [privacy section](https://github.com/projectbluefin/bluefin-report#privacy)
   lists everything it removes and sends.
 
