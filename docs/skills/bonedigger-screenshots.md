@@ -5,11 +5,11 @@ description: Use when designing or reviewing proposed screenshot capture, local 
 
 # bonedigger — screenshot analysis (proposal)
 
-**Not implemented in the pinned common client.** This optional enhancement would
-extract useful text from screenshots or phone photos of a display. Bonedigger
+**Not implemented in the Report a Problem client.** This optional enhancement
+would extract useful text from screenshots or phone photos of a display. Bonedigger
 owns the privacy contract; executable capture/OCR belongs in
-`projectbluefin/common`'s `bonedigger-report`. The `60-bonedigger.just` wrapper
-only invokes that client with brand/version; do not put analysis there or edit
+`projectbluefin/bluefin-report`. The `60-report.just` wrapper in
+`projectbluefin/common` only launches that app; do not put analysis there or edit
 downstream template copies.
 
 ## When to Use
@@ -172,7 +172,8 @@ requirements, not evidence of shipped screenshot support.
 
 ## Sources
 
-- [Pinned common client](https://github.com/projectbluefin/common/blob/cc6734876a6549340d2979d95771752d718f6f0f/system_files/bluefin/usr/libexec/bonedigger-report): `scrub_journal_log`, `create_draft`, `keep_draft`, `preview_draft`, `submit_draft`, `publish_smart_logs`, `create_issue`.
-- [Pinned wrapper](https://github.com/projectbluefin/common/blob/cc6734876a6549340d2979d95771752d718f6f0f/system_files/bluefin/usr/share/ublue-os/just/60-bonedigger.just).
+- [Report a Problem client](https://github.com/projectbluefin/bluefin-report): the executable app; `internal/snapshot` runs `systemd-report`, `internal/privacy` scrubs the payload, and `internal/publish` creates issues and gists.
+- [Pinned historical `bonedigger-report` client](https://github.com/projectbluefin/common/blob/cc6734876a6549340d2979d95771752d718f6f0f/system_files/bluefin/usr/libexec/bonedigger-report): the shell functions this guide names (`scrub_journal_log`, `create_draft`, `keep_draft`, `preview_draft`, `submit_draft`, `publish_smart_logs`, `create_issue`), from before the client moved.
+- [`60-report.just` wrapper](https://github.com/projectbluefin/common/blob/main/system_files/bluefin/usr/share/ublue-os/just/60-report.just).
 - [Official Screenshot API](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Screenshot.html): handle, options, URI result.
 - [Official Request API](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Request.html): path convention, Response codes, Close semantics. Context7 `/flatpak/xdg-desktop-portal` confirmed the subscribe-before-call pattern via [requests.rst](https://github.com/flatpak/xdg-desktop-portal/blob/main/doc/requests.rst); official API pages supplied the Screenshot-specific details.

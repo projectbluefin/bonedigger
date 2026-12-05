@@ -5,10 +5,10 @@ description: Use when designing or reviewing proposed terminal QR links for the 
 
 # bonedigger — QR links (proposal)
 
-**Not implemented in the pinned common client.** This guide specifies an optional
-phone handoff, not a shipped reporting feature. Bonedigger owns this contract;
-implementation belongs in `projectbluefin/common`'s `bonedigger-report`, not its
-`60-bonedigger.just` entry-point wrapper.
+**Not implemented in the Report a Problem client.** This guide specifies an
+optional phone handoff, not a shipped reporting feature. Bonedigger owns this
+contract; implementation belongs in `projectbluefin/bluefin-report`, not the
+`60-report.just` wrapper in `projectbluefin/common` that launches it.
 
 ## When to Use
 
@@ -90,6 +90,7 @@ These are acceptance requirements, not evidence of shipped QR support.
 
 ## Sources
 
-- [Pinned common client](https://github.com/projectbluefin/common/blob/cc6734876a6549340d2979d95771752d718f6f0f/system_files/bluefin/usr/libexec/bonedigger-report): `preview_draft`, `submit_draft`, `publish_smart_logs`, `create_issue`, `route_issue_repo`.
-- [Pinned wrapper](https://github.com/projectbluefin/common/blob/cc6734876a6549340d2979d95771752d718f6f0f/system_files/bluefin/usr/share/ublue-os/just/60-bonedigger.just) and [routing helper](https://github.com/projectbluefin/common/blob/cc6734876a6549340d2979d95771752d718f6f0f/system_files/shared/usr/libexec/ublue-image-repo).
+- [Report a Problem client](https://github.com/projectbluefin/bluefin-report): the executable app; `internal/publish` creates issues and gists, and `internal/privacy` scrubs the payload.
+- [Pinned historical `bonedigger-report` client](https://github.com/projectbluefin/common/blob/cc6734876a6549340d2979d95771752d718f6f0f/system_files/bluefin/usr/libexec/bonedigger-report): the shell functions this guide names (`preview_draft`, `submit_draft`, `publish_smart_logs`, `create_issue`, `route_issue_repo`), from before the client moved.
+- [`60-report.just` wrapper](https://github.com/projectbluefin/common/blob/main/system_files/bluefin/usr/share/ublue-os/just/60-report.just) and [routing helper](https://github.com/projectbluefin/common/blob/main/system_files/shared/usr/libexec/ublue-image-repo).
 - [Official qrencode CLI source/help](https://github.com/fukuchi/libqrencode/blob/master/qrenc.c): `ANSIUTF8`, margin, size, and stdout options. Context7 library `/websites/fukuchi_works_qrencode` had no matching CLI documentation; upstream source is the fallback authority.
