@@ -71,7 +71,7 @@ check that one line instead of every guide.
 - **bonedigger owns reporting specifications and privacy contracts**, canonical intake templates, and their synchronization workflow.
 - **projectbluefin/bluefin-report owns the executable client** (the Report a Problem app). common's `60-report.just` makes `ujust report` open it; shared image changes go to common.
 - **Issue lifecycle is Hive-managed.** No lifecycle workflow or composite action is shipped here.
-- **GitHub Issues is the only state backend.** The client creates issues directly and attaches the report to the issue; it uses a secret gist only when GitHub refuses the attachment.
+- **GitHub Issues is the only state backend.** The client creates issues directly and, when **Attach System Report** is on, posts the scrubbed report as a public gist linked from an issue comment.
 - **Template delivery is branch → PR → merge.** Check every consumer's result; a configured matrix is not evidence of successful delivery.
 
 ## Ownership rules — read before making changes
