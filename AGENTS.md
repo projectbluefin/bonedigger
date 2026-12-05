@@ -41,6 +41,13 @@ For docs-only work, render/read the Markdown and verify links and implementation
 claims. Local checks do not prove downstream template delivery. When modifying
 executable code, reproduce the affected path and run its complete test file.
 
+Guides drift when a tool or file is retired: the change updates the guides it
+touched and misses the others. `tests/test_retired_names.py` fails when
+`AGENTS.md`, `README.md` or `docs/**/*.md` still names a retired tool or path,
+except on pinned-SHA permalinks into history. A change that retires or renames a
+tool or file adds its entry to that list in the same pull request; reviewers then
+check that one line instead of every guide.
+
 ## Anti-patterns — these are mistakes, not shortcuts
 
 - **Do not claim done without verifying.** "I've updated the file" is not done. Run the checks. Read the output.
