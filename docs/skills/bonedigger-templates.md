@@ -39,8 +39,9 @@ metadata:
    - A push to `main` changing `templates/**` triggers synchronization.
    - Check out bonedigger and each downstream repository.
    - Copy all `templates/*.yml` into `downstream/.github/ISSUE_TEMPLATE/`.
-   - Commit and push `bonedigger/sync-templates-<sha8>` if the remote branch is
-     absent; otherwise reuse it without rewriting maintainer commits.
+   - Commit (with `--signoff`; downstream repos enforce DCO) and push
+     `bonedigger/sync-templates-<sha8>` if the remote branch is absent;
+     otherwise reuse it without rewriting maintainer commits.
    - Open a PR against `testing` for Dakota and `main` for the other consumers,
      without requesting labels that may not exist in the destination. PR creation
      failures remain visible and fail the sync step.
