@@ -119,6 +119,17 @@ class TestSyncPullRequestContract(unittest.TestCase):
                 self.assertIn("projectbluefin/bonedigger", flag(argv, "--body"))
                 self.assertIn("abcdef01", flag(argv, "--body"))
 
+    def test_sync_commit_is_signed_off_for_dco_enforcing_repos(self):
+        with tempfile.TemporaryDirectory() as directory:
+            git, calls = self.run_sync(Path(directory), "projectbluefin/common")
+            branch = flag(calls[0], "--head")
+            pushed = git("ls-remote", "origin", f"refs/heads/{branch}").split()[0]
+            message = git("show", "-s", "--format=%B", pushed)
+            self.assertIn(
+                "Signed-off-by: bonedigger <bonedigger@projectbluefin.github.io>",
+                message.splitlines(),
+            )
+
     def test_no_pull_request_is_opened_when_templates_are_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
             workspace = Path(directory)
