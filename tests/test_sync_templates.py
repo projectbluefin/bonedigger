@@ -75,8 +75,15 @@ class TestSyncPullRequestContract(unittest.TestCase):
 
     def run_sync(self, workspace, repo):
         git, source, binaries, log = prepare(workspace)
+        # Git identity variables override the workflow's `git config user.*`,
+        # so a developer shell that exports them would change the sign-off.
+        inherited = {
+            name: value
+            for name, value in os.environ.items()
+            if not name.startswith(("GIT_AUTHOR_", "GIT_COMMITTER_"))
+        }
         environment = dict(
-            os.environ,
+            inherited,
             PATH=f"{binaries}:{os.environ['PATH']}",
             REPO=repo,
             SHA="abcdef0123456789" + "0" * 24,
