@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import textwrap
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -70,14 +71,29 @@ def flag(argv, name):
     return argv[argv.index(name) + 1]
 
 
+def sync_environment(binaries, **extra):
+    # Git identity variables override the workflow's `git config user.*`,
+    # so a developer shell that exports them would change the commit identity
+    # and sign-off.
+    inherited = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith(("GIT_AUTHOR_", "GIT_COMMITTER_"))
+    }
+    return dict(
+        inherited,
+        PATH=f"{binaries}:{os.environ['PATH']}",
+        **extra,
+    )
+
+
 class TestSyncPullRequestContract(unittest.TestCase):
     """The `gh pr create` call is the sync's only externally visible product."""
 
     def run_sync(self, workspace, repo):
         git, source, binaries, log = prepare(workspace)
-        environment = dict(
-            os.environ,
-            PATH=f"{binaries}:{os.environ['PATH']}",
+        environment = sync_environment(
+            binaries,
             REPO=repo,
             SHA="abcdef0123456789" + "0" * 24,
         )
@@ -130,13 +146,29 @@ class TestSyncPullRequestContract(unittest.TestCase):
                 message.splitlines(),
             )
 
+    def test_sync_signoff_ignores_host_git_identity_env(self):
+        host_identity = {
+            "GIT_AUTHOR_NAME": "Host Author",
+            "GIT_AUTHOR_EMAIL": "author@example.invalid",
+            "GIT_COMMITTER_NAME": "Host Committer",
+            "GIT_COMMITTER_EMAIL": "committer@example.invalid",
+        }
+        with mock.patch.dict(os.environ, host_identity), tempfile.TemporaryDirectory() as directory:
+            git, calls = self.run_sync(Path(directory), "projectbluefin/common")
+            branch = flag(calls[0], "--head")
+            pushed = git("ls-remote", "origin", f"refs/heads/{branch}").split()[0]
+            message = git("show", "-s", "--format=%B", pushed)
+            self.assertIn(
+                "Signed-off-by: bonedigger <bonedigger@projectbluefin.github.io>",
+                message.splitlines(),
+            )
+
     def test_no_pull_request_is_opened_when_templates_are_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
             workspace = Path(directory)
             git, source, binaries, log = prepare(workspace)
-            environment = dict(
-                os.environ,
-                PATH=f"{binaries}:{os.environ['PATH']}",
+            environment = sync_environment(
+                binaries,
                 REPO="projectbluefin/dakota",
                 SHA="1" * 40,
             )
@@ -176,9 +208,8 @@ class TestSyncPullRequestContract(unittest.TestCase):
                 "    handle.write(json.dumps(sys.argv[1:]) + '\\n')\n"
                 "sys.exit(int(os.environ['GH_EXIT']))\n"
             )
-            environment = dict(
-                os.environ,
-                PATH=f"{binaries}:{os.environ['PATH']}",
+            environment = sync_environment(
+                binaries,
                 REPO="projectbluefin/common",
                 SHA="3" * 40,
             )
@@ -260,7 +291,12 @@ class TestSyncTemplates(unittest.TestCase):
                 "    sys.exit(42)\n"
             )
             (binaries / "gh").chmod(0o755)
-            environment = dict(os.environ, PATH=f"{binaries}:{os.environ['PATH']}", REPO="projectbluefin/common", GH_LOG=str(workspace / "gh.jsonl"), GH_FAIL=str(int(pr_failure)))
+            environment = sync_environment(
+                binaries,
+                REPO="projectbluefin/common",
+                GH_LOG=str(workspace / "gh.jsonl"),
+                GH_FAIL=str(int(pr_failure)),
+            )
             for index, contents in enumerate(("name: Canonical bug form\n", "name: Updated bug form\n", "name: Updated bug form\n"), 1):
                 (source / "bug-report.yml").write_text(contents)
                 environment["SHA"] = f"{index:040x}"[::-1]
