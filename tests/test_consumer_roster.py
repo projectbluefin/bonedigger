@@ -75,6 +75,14 @@ class TestConsumerRoster(unittest.TestCase):
             "matrix.repo and the App-token `repositories` input must name the same repositories",
         )
 
+    def test_token_permissions_are_limited_to_the_sync_steps(self):
+        granted = {key: value for key, value in self.token["with"].items() if key.startswith("permission-")}
+        self.assertEqual(
+            granted,
+            {"permission-contents": "write", "permission-pull-requests": "write"},
+            "the App token needs only to push a branch and open a pull request",
+        )
+
     def test_downstream_checkout_uses_the_scoped_token(self):
         checkout = next(step for step in self.job["steps"] if step.get("with", {}).get("repository") == "${{ matrix.repo }}")
         self.assertEqual(checkout["with"]["token"], f"${{{{ steps.{self.token['id']}.outputs.token }}}}")
