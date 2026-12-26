@@ -35,6 +35,7 @@ metadata:
 3. Use the mergeraptor GitHub App token pattern, not a PAT. The workflow reads
    `secrets.MERGERAPTOR_APP_ID` and `secrets.MERGERAPTOR_PRIVATE_KEY`; check secret
    availability and App installation permissions without exposing their values.
+   Limit the token to `permission-contents: write` and `permission-pull-requests: write`.
 4. Follow the existing delivery path:
    - A push to `main` changing `templates/**` triggers synchronization.
    - Check out bonedigger and each downstream repository.

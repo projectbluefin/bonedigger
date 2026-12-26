@@ -31,6 +31,8 @@ jobs:
           app-id: ${{ secrets.MERGERAPTOR_APP_ID }}
           private-key: ${{ secrets.MERGERAPTOR_PRIVATE_KEY }}
           repositories: common,dakota,knuckle
+          permission-contents: write
+          permission-pull-requests: write
 
       - name: Checkout bonedigger
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
