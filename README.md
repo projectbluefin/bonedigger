@@ -1,13 +1,12 @@
 # bonedigger 🦴
 
-> Shared bug-reporting specifications, privacy contracts, and canonical intake templates for Project Bluefin.
+> Shared bug-reporting specifications and privacy contracts for Project Bluefin.
 
 ## Current scope
 
 | Responsibility | Owner |
 |----------------|-------|
 | Reporting specifications, privacy requirements, and proposed extensions | bonedigger — `docs/skills/` |
-| Canonical issue forms and template-sync workflow | bonedigger — `templates/` and `.github/workflows/sync-templates.yml` |
 | Executable reporting client: the Report a Problem app | [projectbluefin/bluefin-report](https://github.com/projectbluefin/bluefin-report) |
 | `ujust report` recipe and image packaging | [projectbluefin/common](https://github.com/projectbluefin/common) |
 | Issue triage, labels, assignments, and queue lifecycle | Hive |
@@ -48,18 +47,8 @@ Issue** in the app. To add a new report to an issue you opened, use **Update
 Your Issue**. Unfinished reports are saved as drafts; reopen them from the
 app's **Drafts** page.
 
-### Downstream repos
-
-The sync workflow is triggered by changes under `templates/` pushed to `main`.
-It opens downstream PRs; templates are not deployed until those PRs are merged.
-See the [template guide](docs/skills/bonedigger-templates.md) for the declared
-consumer roster, authentication, and delivery verification. Do not equate the
-configured workflow with a successful synchronization.
-
 ## Repository structure
 
-- `templates/` — canonical issue forms and chooser configuration
-- `.github/workflows/sync-templates.yml` — downstream template PR automation
 - `docs/skills/` — architecture, reporting specifications, and proposed extensions
 - [AGENTS.md](AGENTS.md) — ownership boundaries and contribution verification
 
@@ -80,4 +69,3 @@ is documented in [projectbluefin/bluefin-report](https://github.com/projectbluef
 
 - [projectbluefin/common](https://github.com/projectbluefin/common) — ships `ujust report` and common system files
 - [projectbluefin/bluefin-report](https://github.com/projectbluefin/bluefin-report) — the Report a Problem app that `ujust report` opens
-- [projectbluefin/dakota](https://github.com/projectbluefin/dakota) — reference implementation
