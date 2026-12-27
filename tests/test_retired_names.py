@@ -33,6 +33,9 @@ RETIRED = (
     Retired("bonedigger-report", "projectbluefin/bluefin-report", "#124"),
     Retired("60-bonedigger.just", "60-report.just", "#124"),
     Retired("bonedigger-ujust.md", "removed with no replacement", "#124"),
+    Retired("bonedigger-templates.md", "removed with template sync", "#160"),
+    Retired("sync-templates.yml", "removed with template sync", "#160"),
+    Retired("templates/", "each repository owns its .github/ISSUE_TEMPLATE/ forms", "#160"),
 )
 
 

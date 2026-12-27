@@ -20,26 +20,22 @@ Skill index for AI agents working in this repo. Load the skills relevant to your
 | Any file change | `pre-commit run --all-files` — must pass clean |
 | Any commit pushed | Inspect `gh run list --repo projectbluefin/bonedigger --limit 5` and runs for that commit; wait for applicable runs and inspect failures. Missing CI is not a passing check. |
 | Issue/PR edit | Re-fetch and verify the intended body, state, type, and labels; preserve human content |
-| Template change | Verify the declared consumer roster, App-token scope, destination branches, and chooser-config diff |
 
 Never report success before running these checks and reading the output.
 
 The configured pre-commit hooks cover YAML parsing, whitespace, merge conflicts,
-private keys, file size, workflow linting, and action-reference policy. They do not
-validate the GitHub issue-form schema or run unit tests. The `pr-validate`
-workflow (`.github/workflows/pr-validate.yml`) runs on pull requests to `main`
-and merge-queue groups: it executes `python3 -m unittest discover -s tests` and
-then `pre-commit run --all-files`. The unit tests include an issue-form syntax
-check (`tests/test_issue_forms.py`); nothing proves GitHub renders the forms
-or that consumers received them. Report the actual coverage rather than
-inferring it.
+private keys, file size, workflow linting, and action-reference policy. The
+`pr-validate` workflow (`.github/workflows/pr-validate.yml`) runs on pull requests
+to `main` and merge-queue groups: it executes
+`python3 -m unittest discover -s tests` and then `pre-commit run --all-files`.
+Report the actual coverage rather than inferring it.
 
 `.github/copilot-setup-steps.yml` is outside `.github/workflows/`, so GitHub does
 not execute it as a setup workflow. Do not assume it installed local tools.
 
 For docs-only work, render/read the Markdown and verify links and implementation
-claims. Local checks do not prove downstream template delivery. When modifying
-executable code, reproduce the affected path and run its complete test file.
+claims. When modifying executable code, reproduce the affected path and run its
+complete test file.
 
 Guides drift when a tool or file is retired: the change updates the guides it
 touched and misses the others. `tests/test_retired_names.py` fails when
@@ -54,7 +50,7 @@ check that one line instead of every guide.
 - **Do not post extra comments to narrate your actions.** Hive owns lifecycle; bonedigger has no slash-command or widget workflow. Use in-place edits where appropriate and preserve human content.
 - **Do not mix unrelated changes in one branch.** One branch = one logical fix. If you find something else broken, file a separate issue.
 - **Do not skip reading the skill docs.** The docs exist because agents made these mistakes. The answers are already there.
-- **Do not guess at workflow patterns.** Cross-repo automation uses mergeraptor App tokens, not PATs. Bonedigger changes target `main`; template-sync PRs target `testing` for Dakota and `main` for other declared consumers. Inspect labels before using them.
+- **Do not guess at workflow patterns.** Cross-repo automation uses mergeraptor App tokens, not PATs. Bonedigger changes target `main`. Inspect labels before using them.
 - **Do not push with `--no-verify`.** Ever.
 
 ## Skills
@@ -63,21 +59,19 @@ check that one line instead of every guide.
 |-------|-----------|
 | [`bonedigger-overview`](docs/skills/bonedigger-overview.md) | Starting any work in this repo — architecture, user commands, repo layout |
 | [`bonedigger-qrcode`](docs/skills/bonedigger-qrcode.md) | Proposed URL-only console QR output; not shipped client behavior |
-| [`bonedigger-templates`](docs/skills/bonedigger-templates.md) | Adding, editing, or syncing GitHub issue templates; working on `sync-templates.yml` |
 | [`bonedigger-screenshots`](docs/skills/bonedigger-screenshots.md) | Proposed on-device screenshot/OCR extension and its privacy requirements; not shipped client behavior |
 
 ## Quick orientation
 
-- **bonedigger owns reporting specifications and privacy contracts**, canonical intake templates, and their synchronization workflow.
+- **bonedigger owns reporting specifications and privacy contracts.**
 - **projectbluefin/bluefin-report owns the executable client** (the Report a Problem app). common's `60-report.just` makes `ujust report` open it; shared image changes go to common.
 - **Issue lifecycle is Hive-managed.** No lifecycle workflow or composite action is shipped here.
 - **GitHub Issues is the only state backend.** The client creates issues directly and, when **Attach System Report** is on, posts the scrubbed report as a public gist linked from an issue comment.
-- **Template delivery is branch → PR → merge.** Check every consumer's result; a configured matrix is not evidence of successful delivery.
 
 ## Ownership rules — read before making changes
 
-**bonedigger owns the reporting frameworks, intake templates, and template sync.**
-bonedigger's scope: `templates/`, `sync-templates.yml`, skill docs, and `ujust report` diagnostic specifications.
+**bonedigger owns the reporting frameworks and reporting specifications.**
+bonedigger's scope: skill docs and `ujust report` diagnostic specifications.
 
 **Image content ships through `common`.**
 Just recipes, system binaries, and any collector configuration are packaged in `projectbluefin/common`. The current reporting client does not run an OTel collector. Bonedigger maintains specifications, documentation, and intake contracts, not duplicate client implementations.
@@ -92,15 +86,8 @@ what installs a shared file. Executable client behavior belongs in
 belong in `projectbluefin/common`; Dakota-only overrides belong in Dakota. Do not
 assume every consumer has identical packaging.
 
-Keep the declared consumer roster in the template guide aligned with the
-workflow and its token scope. Check whether destinations are archived or otherwise
-unwritable before attempting delivery; changing the roster requires a maintainer
-decision, not an agent silently deleting a target.
-
 ## Key files
 
 ```
-.github/workflows/sync-templates.yml    template sync to downstream repos
-templates/                              canonical issue templates
 docs/skills/                            agent skill docs (this directory)
 ```

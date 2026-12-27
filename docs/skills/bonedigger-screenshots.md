@@ -9,8 +9,7 @@ description: Use when designing or reviewing proposed screenshot capture, local 
 would extract useful text from screenshots or phone photos of a display. Bonedigger
 owns the privacy contract; executable capture/OCR belongs in
 `projectbluefin/bluefin-report`. The `60-report.just` wrapper in
-`projectbluefin/common` only launches that app; do not put analysis there or edit
-downstream template copies.
+`projectbluefin/common` only launches that app; do not put analysis there.
 
 ## When to Use
 
@@ -161,7 +160,7 @@ over D-Bus without Python; optional local quality heuristics (such as
 client uses none of these and does not capture, analyze, or upload screenshots.
 Missing capture support permits a consented file-chooser path; missing
 heuristics yields `unknown`; missing OCR omits extracted context. No new
-template field is required by this proposal; any future canonical field must be
+issue-form field is required by this proposal; any future field must be
 optional and text-only, with no raw-image invitation or required gist.
 
 ## Common Rationalizations

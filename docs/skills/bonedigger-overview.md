@@ -5,12 +5,12 @@ description: Use when starting work in bonedigger, identifying reporting ownersh
 
 # bonedigger — overview
 
-Bonedigger is Project Bluefin's shared reporting-contract and issue-template repo.
+Bonedigger is Project Bluefin's shared reporting-contract repo.
 GitHub Issues is the state backend; there is no central diagnostic server.
 
 ## When to Use
 
-- Starting work on reporting specifications, privacy requirements, or intake forms
+- Starting work on reporting specifications or privacy requirements
 - Identifying which repository owns a requested behavior or file
 - Checking whether a feature is implemented or only described in a proposal
 
@@ -24,7 +24,7 @@ GitHub Issues is the state backend; there is no central diagnostic server.
 | Concern | Owner |
 |---------|-------|
 | Reporting specifications and privacy contracts | bonedigger — `docs/skills/` |
-| Canonical issue forms and template PR automation | bonedigger — `templates/`, `sync-templates.yml` |
+| Issue forms | each consuming repository — `.github/ISSUE_TEMPLATE/` |
 | Executable client | `projectbluefin/bluefin-report` — the Report a Problem app |
 | `ujust report` recipe and image packaging | `projectbluefin/common` — `60-report.just` |
 | Issue triage, labeling, assignments, and lifecycle | Hive |
@@ -51,13 +51,9 @@ for the client implementation.
 1. Read the current implementation and the guide matching the requested surface.
 2. Put executable client changes in `projectbluefin/bluefin-report`; put the
    `ujust report` recipe and shared image packaging in `projectbluefin/common`.
-3. Edit canonical forms here, then follow the [template guide](bonedigger-templates.md)
-   to verify downstream branch → PR → merge delivery.
-4. Keep the workflow's declared consumer roster and App-token scope aligned.
-   Check destination availability; do not silently change the roster.
-5. Mark proposals as proposals. [QR output](bonedigger-qrcode.md) and
+3. Mark proposals as proposals. [QR output](bonedigger-qrcode.md) and
    [screenshot analysis](bonedigger-screenshots.md) are not shipped client features.
-6. Inspect each consumer's build element or container build step before changing
+4. Inspect each consumer's build element or container build step before changing
    file ownership. Shared image content belongs in common, not a new copy workflow.
 
 ## Privacy model
@@ -73,7 +69,6 @@ for the client implementation.
 ## Common Rationalizations
 
 - "The spec merged, so the feature ships." → Verify the client and image delivery.
-- "The sync matrix exists, so consumers are synchronized." → Verify runs, PRs, and merges.
 - "A shared client file can be copied from here." → Put it in
   `projectbluefin/bluefin-report`; put the `ujust report` wrapper and shared
   image packaging directly in `projectbluefin/common`.
@@ -83,7 +78,7 @@ for the client implementation.
 - References to deleted lifecycle workflows or a composite action
 - A mandatory gist, hashed machine-id, or unimplemented feature described as current
 - Client code in bonedigger, or a workflow copying image content to common
-- Claims of green CI or downstream delivery based only on local checks
+- Claims of green CI based only on local checks
 
 ## Verification
 
@@ -91,11 +86,10 @@ for the client implementation.
 - [ ] README, AGENTS, and the relevant guide agree on ownership and commands.
 - [ ] Markdown links and targets resolve.
 - [ ] `pre-commit run --all-files` passes; workflow changes also pass actionlint.
-- [ ] Actual CI and delivery coverage is reported, not assumed.
+- [ ] Actual CI coverage is reported, not assumed.
 
 ## Sources
 
 - [Recipe entry point in common](https://github.com/projectbluefin/common/blob/main/system_files/bluefin/usr/share/ublue-os/just/60-report.just)
 - [Reporting client: Report a Problem](https://github.com/projectbluefin/bluefin-report)
-- [Template synchronization](../../.github/workflows/sync-templates.yml)
 - [Contribution contract](../../AGENTS.md)
