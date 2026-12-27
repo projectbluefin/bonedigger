@@ -7,6 +7,7 @@
 | Responsibility | Owner |
 |----------------|-------|
 | Reporting specifications, privacy requirements, and proposed extensions | bonedigger — `docs/skills/` |
+| Per-repository issue forms | each consuming repository — `.github/ISSUE_TEMPLATE/` |
 | Executable reporting client: the Report a Problem app | [projectbluefin/bluefin-report](https://github.com/projectbluefin/bluefin-report) |
 | `ujust report` recipe and image packaging | [projectbluefin/common](https://github.com/projectbluefin/common) |
 | Issue triage, labels, assignments, and queue lifecycle | Hive |

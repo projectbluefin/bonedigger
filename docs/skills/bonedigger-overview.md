@@ -24,6 +24,7 @@ GitHub Issues is the state backend; there is no central diagnostic server.
 | Concern | Owner |
 |---------|-------|
 | Reporting specifications and privacy contracts | bonedigger — `docs/skills/` |
+| Issue forms | each consuming repository — `.github/ISSUE_TEMPLATE/` |
 | Executable client | `projectbluefin/bluefin-report` — the Report a Problem app |
 | `ujust report` recipe and image packaging | `projectbluefin/common` — `60-report.just` |
 | Issue triage, labeling, assignments, and lifecycle | Hive |
